@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TryAPL Unkernel spike</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/browser.mjs"></script>
+</head>
+<body>
+  <h1>TryAPL Unkernel spike</h1>
+  <p>Dyalog runs in this browser, using a local VM with no guest network.</p>
+  <p id="status" role="status">Loading the local spike…</p>
+  <form id="command">
+    <label for="source" id="source-label">APL expression</label>
+    <textarea id="source" rows="3" spellcheck="false" disabled></textarea>
+    <button id="submit" disabled>Run</button>
+    <button id="interrupt" type="button" disabled>Interrupt</button>
+    <button id="restart" type="button" disabled>Restart</button>
+    <button id="measure" type="button" disabled>Measure array work</button>
+  </form>
+  <pre id="transcript" role="log" tabindex="0"></pre>
+</body>
+</html>

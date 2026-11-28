@@ -582,3 +582,99 @@ td{
   text-decoration: none;
   cursor: pointer;
 } 
+
+/* language bar: docked/floating modes */
+.ngn_lb .ngn_handle, .ngn_lb .ngn_mode {
+  font: inherit;
+  font-size: 1.1em;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  padding: 0 4px;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.ngn_lb .ngn_mode { float: right; }
+.ngn_lb .ngn_mode::before { content: "\21F1"; }
+.ngn_lb.ngn_float .ngn_mode::before { content: "\21F2"; }
+.ngn_lb .ngn_handle { display: none; cursor: move; touch-action: none; }
+.ngn_lb .ngn_handle::before { content: "\283F"; }
+.ngn_lb.ngn_float .ngn_handle { display: inline; }
+.ngn_lb .ngn_handle:focus-visible, .ngn_lb .ngn_mode:focus-visible { outline: 2px solid #fff; }
+.ngn_lb.ngn_float {
+  right: auto;
+  width: min(30em, calc(100vw - 8px));
+  z-index: 1000;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  touch-action: manipulation;
+}
+
+/* In-browser runtime (demo build only: these elements exist only when the browser adapter is loaded) */
+#runtimeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em 0.8em;
+  padding: 0.25em 0.6em;
+  font-size: 0.85em;
+  border-bottom: 1px solid rgba(var(--g8), 0.5);
+}
+#runtimeState::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: rgb(var(--g9));
+  vertical-align: -0.05em;
+}
+#runtimeState[data-state="ready"]::before { background: #2a2; }
+#runtimeState[data-state="running"]::before,
+#runtimeState[data-state="downloading"]::before,
+#runtimeState[data-state="booting"]::before,
+#runtimeState[data-state="starting"]::before { background: #e90; animation: runtimePulse 1s infinite alternate; }
+#runtimeState[data-state="input"]::before { background: rgb(var(--main-col)); }
+#runtimeState[data-state="exited"]::before,
+#runtimeState[data-state="failed"]::before,
+#runtimeState[data-state="unsupported"]::before { background: #d22; }
+@keyframes runtimePulse { to { opacity: 0.3; } }
+.runtimeActions { margin-left: auto; display: flex; gap: 0.4em; flex-wrap: wrap; }
+#runtimeBar button, #runtimeToast button, #sessionDialog button, #file button {
+  font: inherit;
+  padding: 0.15em 0.6em;
+  border: 1px solid rgb(var(--main-col));
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#runtimeBar button:disabled { opacity: 0.4; cursor: default; }
+#sessionDialog button.primary { background: rgb(var(--main-col)); color: #fff; }
+html[data-runtime-state] #linkIcon { display: none; }
+#runtimeToast {
+  margin: 0.3em 0.6em;
+  padding: 0.4em 2em 0.4em 0.7em;
+  position: relative;
+  border-left: 4px solid rgb(var(--main-col));
+  background: rgba(var(--main-light), 0.12);
+  font-size: 0.9em;
+}
+#runtimeToast[hidden] { display: none; }
+#runtimeToast .toastClose { position: absolute; right: 0.3em; top: 0.2em; border: none; }
+#sessionDialog {
+  max-width: min(50em, 92vw);
+  border: 3px solid rgb(var(--main-dark));
+  border-radius: 4px;
+}
+#sessionDialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+#sessionDialogBody {
+  max-height: 50vh;
+  overflow: auto;
+  padding: 0.5em;
+  background: rgba(var(--g8), 0.12);
+  white-space: pre;
+}
+.sessionDialogButtons { display: flex; gap: 0.5em; justify-content: flex-end; }
+.b #sessionDialog { background: #111; color: #fff; }

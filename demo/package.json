@@ -1,0 +1,21 @@
+{
+  "name": "tryapl-browser-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node build.mjs && node make-snapshot.mjs",
+    "start": "npm run build && node serve.mjs",
+    "serve": "node serve.mjs",
+    "serve:pages": "node serve.mjs --pages",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node test/browser-check.mjs"
+  },
+  "dependencies": {
+    "texme": "1.0.0",
+    "unkernel": "0.2.0-261127-3b71fa5"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.0"
+  }
+}

@@ -1,0 +1,25 @@
+body {
+  max-width: 52rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font: 1rem system-ui, sans-serif;
+}
+
+label, textarea {
+  display: block;
+}
+
+textarea, pre {
+  box-sizing: border-box;
+  width: 100%;
+  font: 1rem monospace;
+}
+
+pre {
+  min-height: 12rem;
+  max-height: 55vh;
+  padding: 0.75rem;
+  overflow: auto;
+  background: #f0f0f0;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "Dyalog/dyalog-jupyter-notebooks",
+  "commit": "40437e209e405030d6d2d889322f3a8f389e238f",
+  "license": "MIT",
+  "files": {
+    "Using the TryAPL Tutorials.ipynb": "2a55be7593be8c8a1e25a0228a26723d0d85289bb3644f4a9c50e0071d50016c",
+    "APL Expressions.ipynb": "f57260eb31806d2c532ac4865aa67696e20960352ccda33cfd48f9b418c1455b",
+    "Arrays.ipynb": "849ded8fca7a335b0caa35950341f9f219be5d7a16b33ab1fbbfe2438523a659",
+    "Functions.ipynb": "c342dfb2aa85447eaa3bf61d9254b27dd827ef43faf86c4c18f7c732e267e7af",
+    "Arithmetic Functions.ipynb": "8e927cad3c0eff2dc35e1f5b0546c1b99af387d5742b08c028c366c5b3d6b25e",
+    "Grading and Sorting.ipynb": "3d0c3379958c91bf3dc23b55659c5022c8b82508ccb8d668c82bd87bc528688f",
+    "Modifying Rank and Depth.ipynb": "cdba9189873710368af4ccd4139b5be120375cd1b22155116fb614b24cb75444",
+    "Random Numbers.ipynb": "50d8c0aaf2bcef3d12ef7c0c7c33b19e469969a3c7311a8992e5a6cae3925303",
+    "Boolean Functions and Boolean Algebra.ipynb": "698cbad992ad56f40799d152c8672d49d2875d5367dcbe6aef108bef5bf42c8c",
+    "Comparison Functions.ipynb": "de77ec9494cba7934e1d41d325f9868df7b15777c1220ebd8f46590ac91ab4f8",
+    "Reduce and Scan.ipynb": "fa3c1e8c9a61e225f40bdfe4f8339fa4a7109c5f0b5a613323f0313a2f6c03ff",
+    "New in v14.ipynb": "870483e8272f00b98288d5dc49c4c6d9f6270f1d2afebe9e5c118ce7a1997be4",
+    "New in v15.ipynb": "4aa1c6ae5b88e4c00a97add0c0d22553f840b6aeca03c96e4347bfaf83c1262c",
+    "New in v16.ipynb": "812ed5623167d224a333acbe1eed16dc13f4a1fc374d3f2a9950913a29211055",
+    "New in v17.ipynb": "328cdf376c59bb17b8c2db03e9e73c94d48615ebf631e9cec136d2eb34175e28",
+    "Conway's Game of Life.ipynb": "bba3fc3d1ab3f08dcf43cdb08deaa03db98a52f9f371a37d96039abfdd94c76d",
+    "Lookup Without Replacement.ipynb": "54a1dea4ff6ef04b3383271e73f8ad56279e7b618a498f15b6d4a4e91d921807",
+    "Sudoku Solver.ipynb": "e92d3f4e78078049f13610c18c9e23bd4f3d23c7134f18ad0e83fac022b2f035",
+    "LICENSE": "b59bee2c9e6f0edede753faf3ff96693a83f03a6c751a2acb60c629b57a3af66"
+  }
+}
