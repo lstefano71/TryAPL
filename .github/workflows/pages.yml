@@ -1,0 +1,51 @@
+# Builds the browser demo (demo/) on GitHub's servers and publishes demo/dist to GitHub Pages.
+# The Dyalog package and the disk images are downloaded and built here; none of them is committed.
+name: Deploy browser demo to Pages
+
+on:
+  push:
+    branches: [feature/browser-runtime]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: demo/package-lock.json
+      - run: npm ci
+      - name: Build the guest disk (downloads Debian and Dyalog, checks their hashes)
+        run: bash prepare-guest.sh
+      - run: npm test
+      - name: Build dist and the warm-start snapshot
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
