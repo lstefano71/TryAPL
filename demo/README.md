@@ -8,8 +8,9 @@ visitor types is sent to a server. The output is a folder of static files that
 can be served by any static host, including GitHub Pages.
 
 This is Milestones 2 to 5 of `../IMPLEMENTATION_PLAN.md`; Milestone 1 is
-`../spike/`. **It is a private demo. Do not publish the built folder, which
-contains Dyalog, without Dyalog's agreement.**
+`../spike/`. **It is an unofficial demo. The built folder contains Dyalog; it is
+published at <https://lstefano71.github.io/TryAPL/> with Dyalog's agreement.
+Do not publish it elsewhere without that agreement.**
 
 ## Build and run locally
 
@@ -42,6 +43,7 @@ cross-origin isolation from its service worker (`sw.js`) and reloads once.
 npm.cmd test                                   # unit tests: runtime queue, snapshot rebasing, session documents, server
 npm.cmd run test:browser                       # end-to-end in Edge against dist/, with isolation headers
 node test\browser-check.mjs --pages            # the same, as on GitHub Pages (service worker)
+node test\browser-check.mjs --url https://lstefano71.github.io/TryAPL/   # the deployed site
 ```
 
 The browser check covers startup (warm and `?cold`), persistence of names,
@@ -53,30 +55,40 @@ request that leaves the page's origin. Set `BROWSER_EXECUTABLE` to use another
 Chromium, and `TRACE=1` to see the page's console. `test\smoke.mjs` takes a
 screenshot; `explore.mjs` and `bench\snapshot.mjs` are Node probes.
 
-## Hosting it on GitHub Pages (later, only with Dyalog's agreement)
+## Hosting on GitHub Pages
 
-Nothing in this repository deploys anything. If and when you decide to:
+Deployed, with Dyalog's agreement, at <https://lstefano71.github.io/TryAPL/>.
 
-1. Create a repository, for example `tryapl-vnext`, and copy the **contents** of
-   `dist/` into it (or into a `gh-pages` branch), including the empty
-   `.nojekyll` file: without it Jekyll drops the SDK's `_chunks/` folder.
-2. In the repository's Settings > Pages, publish that branch. The site appears at
-   `https://<user>.github.io/tryapl-vnext/`. All paths are relative, so any
-   repository name works; a repository named `<user>.github.io` serves from the root.
+`.github/workflows/pages.yml` runs on every push to `feature/browser-runtime`
+(or by hand from the Actions tab). On a GitHub-hosted Ubuntu runner it downloads
+Debian and Dyalog, checks their SHA-256, runs `prepare-guest.sh`, the unit tests
+and `npm run build` (including the snapshot), and publishes `demo/dist` as a
+Pages artifact. No binary is ever committed: the fork shares git storage with
+Dyalog/TryAPL, and deleted commits are not reliably purged.
 
-Things to know first:
+Repository settings this relies on:
 
-- **GitHub Pages sites are public**, even from a private repository, unless the
-  account has GitHub Enterprise Cloud with private Pages. Anyone with the URL
-  can load the page, and with it the Dyalog disk image. Get Dyalog's agreement
-  before uploading, or host it somewhere access-controlled.
-- Pages cannot set COOP/COEP headers; `sw.js` adds them (verified locally with
-  `--pages`, not yet on github.io). Range requests on the disk images are
-  required; Pages is expected to support them but this is untested.
+- Settings > Pages > Source: **GitHub Actions**.
+- Settings > Environments > `github-pages`: `feature/browser-runtime` is an
+  allowed deployment branch (by default only `master` is).
+
+Things to know:
+
+- **GitHub Pages sites are public**, unless the account has GitHub Enterprise
+  Cloud with private Pages. Anyone with the URL can load the page, and with it
+  the Dyalog disk image and snapshot.
+- Pages cannot set COOP/COEP headers; `sw.js` adds them, so the first visit
+  reloads once. Verified on github.io with `--url`, as are the Range requests
+  on the disk images. github.io gzips responses when the client accepts it,
+  even for Range requests; Edge's disk reads were unaffected.
+- To take the site down: Settings > Pages > Unpublish (or delete the
+  `github-pages` deployment).
 - Limits: 100 MB per file (the largest is `disk/debian.erofs`, 74 MiB), about
-  1 GB per site, and a soft 100 GB per month of bandwidth.
-- After changing anything, rebuild with `npm.cmd run build` so the snapshot
-  matches the disks, and upload the whole folder again.
+  1 GB per site, and a soft 100 GB per month of bandwidth (about 3,000 visits).
+
+Any other static host works too: rebuild with `npm.cmd run build` so the
+snapshot matches the disks, and upload the contents of `dist/`, including the
+empty `.nojekyll` file (without it Jekyll drops the SDK's `_chunks/` folder).
 
 ## How it works
 
@@ -123,6 +135,9 @@ Edge 158 on Windows, served from `127.0.0.1`, cold browser cache, Dyalog
 | Navigation to Dyalog ready, `?cold` | 25.6 s | 26.7 s |
 | Downloaded before ready (warm) | 31 MiB | 31 MiB |
 | Interrupt of a running loop to ready | 125 ms | 124 ms |
+
+On the deployed site (github.io, first visit, including the service worker's
+reload): warm start 6.0 s, `?cold` 26.7 s, interrupt 126 ms.
 
 Snapshot benchmark in Node (`node bench\snapshot.mjs`): cold boot to RIDE ready
 23.6 s. Guest memory is 256 MiB, of which 200 MiB is free and omitted; the

@@ -1,14 +1,17 @@
 // End-to-end check of the built demo in Edge, against the real guest. Run after `npm run build`.
 //   node test/browser-check.mjs           server sends COOP/COEP
 //   node test/browser-check.mjs --pages   no isolation headers (GitHub Pages); sw.js must provide them
+//   node test/browser-check.mjs --url https://user.github.io/TryAPL/   an already deployed site
 // Set BROWSER_EXECUTABLE to use a Chromium other than installed Edge.
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { serve } from "../serve.mjs";
 
 const pages = process.argv.includes("--pages");
+const urlFlag = process.argv.indexOf("--url");
+const remote = urlFlag > 0 ? new URL(process.argv[urlFlag + 1]).href : undefined;
 const transfers = [];
-const { server, url } = await serve({ port: 0, pages, onTransfer: (t) => transfers.push(t) });
+const { server, url } = remote ? { url: remote } : await serve({ port: 0, pages, onTransfer: (t) => transfers.push(t) });
 const origin = new URL(url).origin;
 const executablePath = process.env.BROWSER_EXECUTABLE;
 const browser = await chromium.launch(executablePath ? { executablePath } : { channel: "msedge" });
@@ -25,6 +28,12 @@ async function newContext(options = {}) {
     if (target.origin !== origin || request.method() !== "GET" || /\/Exec$/i.test(target.pathname)) {
       unexpected.push(`${request.method()} ${target}`);
     }
+  });
+  // A deployed site has no local server to count transfers, so count responses instead (bytes as sent, maybe compressed).
+  if (remote) context.on("response", (response) => {
+    const target = new URL(response.url());
+    if (target.origin !== origin) return;
+    transfers.push({ path: target.pathname, partial: response.status() === 206, bytes: Number(response.headers()["content-length"] ?? 0) });
   });
   context.on("page", (page) => {
     page.on("pageerror", (error) => errors.push(error.stack ?? error.message));
@@ -294,7 +303,7 @@ try {
 
   assert.deepEqual(unexpected, [], "only local GET requests, no /Exec");
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ mode: pages ? "pages (service worker)" : "headers", browser: browser.version(), ...results }));
+  console.log(JSON.stringify({ mode: remote ?? (pages ? "pages (service worker)" : "headers"), browser: browser.version(), ...results }));
   console.log("Browser checks passed.");
 } catch (error) {
   for (const context of browser.contexts()) {
@@ -312,5 +321,5 @@ try {
   throw error;
 } finally {
   await browser.close();
-  await new Promise((resolve) => server.close(resolve));
+  if (server) await new Promise((resolve) => server.close(resolve));
 }
